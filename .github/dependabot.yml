@@ -1,5 +1,9 @@
-# Weekly dependency PRs against develop. The library has no private
+# Dependency PRs against develop. The library has no private
 # dependencies of its own, so no registry credentials are needed here.
+# Language ecosystems weekly, actions and images monthly, each capped at a
+# couple of open PRs to keep GitHub Actions minutes down (every Dependabot
+# PR runs the full pipeline). Security updates are not affected by schedule,
+# groups or the cap.
 version: 2
 updates:
   # Keeps the workflow actions on current releases; all bumps in one PR.
@@ -7,7 +11,8 @@ updates:
     directory: /
     target-branch: develop
     schedule:
-      interval: weekly
+      interval: monthly
+    open-pull-requests-limit: 1
     groups:
       actions:
         patterns: ["*"]
@@ -20,6 +25,7 @@ updates:
     target-branch: develop
     schedule:
       interval: weekly
+    open-pull-requests-limit: 2
     groups:
       otel:
         patterns: ["go.opentelemetry.io/*"]
