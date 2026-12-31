@@ -22,7 +22,7 @@ jobs:
           # Single source of truth for the Go version: go.mod.
           go-version-file: go.mod
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           # Must be a release built with a Go toolchain >= the `go` directive
           # in go.mod (1.27.2) — v2.11 was built with Go 1.26 and refuses to
